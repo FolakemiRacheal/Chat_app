@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=
+    , initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+    <div class="form">
+        <form action="" id="messahe-form" method="POST">
+            {% csrf_token %}
+            <textarea id="msg" cols="30" name="message" rows="10" placeholder=""></textarea>
+            <button class="submit" type="submit">Send</button>
+        </form>
+
+    </div>
+    
+</body>
+</html>
+
+
+<script>
+    function scrollToBotton(){
+        var chatContainer = document.getElementById("chatContainer");
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+    const websocketProtocol = window.location.protocol === "https:" ? "wss":"ws";
+    const wsEndpoint = `${websocketProtocol}://${window.locat.host}/ws/notification/{{room_name}}`;
+    websocket = new Scocket(wsEndpoint);
+
+    //creating and event handler connection
+    socket.onopen = (event)=>{
+        console.log("successful connection to web socket opened");
+    };
+
+    socket.onclose = (event)=>{
+        console.log("Wbsocket Disconnected succssfully");
+    };
+
+    document.getElementById('message-form').addEventListener('submit', function(event){
+      event.preventDefault();
+      const message = document.getElementById("msg").value; 
+        socket.send{
+            JSON.stringify({
+            'message':message,
+            'room_name':'{{room_name}}',
+            'sender':'{{user}}'
+            })
+           
+        };
+    });
+</script>
